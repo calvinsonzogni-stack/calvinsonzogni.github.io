@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXIOM · Tactique 5v5</title>
+<meta name="description" content="AXIOM : un jeu de tir tactique 5v5 dans le navigateur. Classé contre des bots sur 4 difficultés, ou en ligne avec tes amis.">
+<meta name="theme-color" content="#0d1117">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="AXIOM · Tactique 5v5">
+<meta property="og:description" content="Tir tactique 5v5 dans le navigateur : agents, compétences, économie, spike. Classé contre des bots ou en ligne entre amis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><path d=%22M32 4 60 56H4z%22 fill=%22%233fe0c8%22/><path d=%22M32 22 46 48H18z%22 fill=%22%230d1117%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="vendor/peerjs.min.js" defer></script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<canvas id="game" tabindex="0" aria-label="Vue du jeu"></canvas>
+<div id="hud"></div>
+<main id="app"></main>
+<div id="pause" role="dialog" aria-label="Pause">
+  <div class="pause-card">
+    <div class="pause-title">Cliquer pour jouer</div>
+    <p class="pause-sub">La souris est capturée pendant la partie. <b>Échap</b> pour la libérer.</p>
+    <div class="pause-actions">
+      <button class="btn" data-act="settings">Paramètres</button>
+      <button class="btn danger" data-act="leave">Quitter la partie</button>
+    </div>
+  </div>
+  <div id="pauseSettings"></div>
+</div>
+<div id="touchNote">AXIOM se joue au clavier et à la souris, sur ordinateur.</div>
+<noscript><p class="noscript">AXIOM a besoin de JavaScript pour fonctionner.</p></noscript>
+</body>
+</html>
