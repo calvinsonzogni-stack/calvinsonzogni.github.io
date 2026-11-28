@@ -1,0 +1,20 @@
+{
+  "name": "sprich-mit-deutschland",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apprendre l'allemand en discutant avec des personnages allemands incarnés par Claude.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/node.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "icons": "node tools/build-icons.mjs",
+    "deploy": "npx wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}

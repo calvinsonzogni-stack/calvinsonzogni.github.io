@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Design tokens — Sprich mit Deutschland
+   Lumineux, chaleureux, reposant pour de longues conversations.
+   Un seul accent (rouge doux, clin d'œil discret au drapeau), utilisé avec
+   parcimonie ; l'or sert aux petites touches de motivation.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --surface-2: #f1f1f4;
+  --surface-3: #e8e8ed;
+  --border: #e7e7ec;
+  --border-strong: #d6d6de;
+  --overlay: rgba(20, 20, 28, 0.38);
+
+  --text: #17171c;
+  --text-2: #55555f;
+  --text-3: #6f6f7b;
+
+  --accent: #d6473a;
+  --accent-hover: #bf3b2f;
+  --accent-active: #a83327;
+  --accent-soft: #fcebe8;
+  --accent-ink: #a52f24;
+  --on-accent: #ffffff;
+
+  --gold: #e3a21f;
+  --gold-soft: #fdf3dc;
+  --gold-ink: #8a5a00;
+  --green: #1e9a55;
+  --green-soft: #e4f5ea;
+  --green-ink: #13693a;
+  --blue-soft: #edf2fe;
+  --blue-ink: #2b56c9;
+
+  /* Conversation */
+  --chat-bg: #f3f3f6;
+  --bubble-them: #ffffff;
+  --bubble-them-border: #e9e9ee;
+  --bubble-me: #fde4de;
+  --bubble-me-text: #3a1914;
+  --bubble-me-meta: #8c5148;
+
+  /* Typographie : polices du système (rapides, nettes, déjà sur l'appareil) */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 1px rgba(18, 18, 28, 0.04);
+  --shadow-sm: 0 1px 2px rgba(18, 18, 28, 0.05), 0 1px 1px rgba(18, 18, 28, 0.03);
+  --shadow-md: 0 1px 2px rgba(18, 18, 28, 0.04), 0 8px 24px rgba(18, 18, 28, 0.06);
+  --shadow-lg: 0 18px 48px rgba(18, 18, 28, 0.14), 0 2px 6px rgba(18, 18, 28, 0.06);
+  --shadow-accent: 0 6px 16px rgba(214, 71, 58, 0.24);
+
+  --focus-ring: 0 0 0 3px rgba(43, 86, 201, 0.35);
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-fast: 120ms;
+  --duration: 220ms;
+
+  --sidebar-width: 252px;
+  --content-max: 1040px;
+  --tabbar-height: 62px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f0f12;
+    --surface: #1a1a1f;
+    --surface-2: #232329;
+    --surface-3: #2c2c33;
+    --border: #2a2a31;
+    --border-strong: #3a3a43;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --text: #f2f2f5;
+    --text-2: #b3b3bd;
+    --text-3: #8e8e99;
+    --accent: #ec6456;
+    --accent-hover: #f07a6d;
+    --accent-active: #d9574a;
+    --accent-soft: #3a1f1c;
+    --accent-ink: #ff9a8e;
+    --gold: #f0b43c;
+    --gold-soft: #3a2f17;
+    --gold-ink: #f5c867;
+    --green: #3cc47a;
+    --green-soft: #173323;
+    --green-ink: #7fdca7;
+    --blue-soft: #1c2640;
+    --blue-ink: #9db7ff;
+    --chat-bg: #121216;
+    --bubble-them: #222228;
+    --bubble-them-border: #2c2c33;
+    --bubble-me: #4b2621;
+    --bubble-me-text: #fde9e5;
+    --bubble-me-meta: #d6a199;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+    --shadow-accent: 0 6px 16px rgba(236, 100, 86, 0.25);
+    --focus-ring: 0 0 0 3px rgba(157, 183, 255, 0.45);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f12;
+  --surface: #1a1a1f;
+  --surface-2: #232329;
+  --surface-3: #2c2c33;
+  --border: #2a2a31;
+  --border-strong: #3a3a43;
+  --overlay: rgba(0, 0, 0, 0.6);
+  --text: #f2f2f5;
+  --text-2: #b3b3bd;
+  --text-3: #8e8e99;
+  --accent: #ec6456;
+  --accent-hover: #f07a6d;
+  --accent-active: #d9574a;
+  --accent-soft: #3a1f1c;
+  --accent-ink: #ff9a8e;
+  --gold: #f0b43c;
+  --gold-soft: #3a2f17;
+  --gold-ink: #f5c867;
+  --green: #3cc47a;
+  --green-soft: #173323;
+  --green-ink: #7fdca7;
+  --blue-soft: #1c2640;
+  --blue-ink: #9db7ff;
+  --chat-bg: #121216;
+  --bubble-them: #222228;
+  --bubble-them-border: #2c2c33;
+  --bubble-me: #4b2621;
+  --bubble-me-text: #fde9e5;
+  --bubble-me-meta: #d6a199;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --shadow-accent: 0 6px 16px rgba(236, 100, 86, 0.25);
+  --focus-ring: 0 0 0 3px rgba(157, 183, 255, 0.45);
+}

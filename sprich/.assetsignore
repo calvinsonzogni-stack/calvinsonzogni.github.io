@@ -1,0 +1,10 @@
+# Fichiers jamais publiés par Cloudflare (voir wrangler.toml)
+.*
+node_modules
+server
+tests
+tools
+package.json
+package-lock.json
+wrangler.toml
+README.md

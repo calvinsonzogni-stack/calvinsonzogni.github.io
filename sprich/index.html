@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Sprich mit Deutschland · Apprends l’allemand en parlant</title>
+  <meta name="description" content="Apprends l’allemand en discutant avec des personnes allemandes. Traduction à la demande, audio, vocabulaire et bilan après chaque conversation.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Application installable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sprich">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+  <!-- Aperçu lors d'un partage -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Sprich mit Deutschland 🇩🇪">
+  <meta property="og:description" content="Apprends l’allemand en discutant naturellement.">
+
+  <!-- Thème choisi appliqué avant l'affichage (pas de flash clair → sombre) -->
+  <script>
+    try {
+      const theme = JSON.parse(localStorage.getItem('sprich:v1:settings') || '{}').theme;
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/chat.css">
+  <link rel="stylesheet" href="styles/pages.css">
+
+  <link rel="modulepreload" href="js/app.js">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <noscript>
+    <p class="noscript">Sprich mit Deutschland a besoin de JavaScript pour fonctionner. Active-le dans ton navigateur, puis recharge la page.</p>
+  </noscript>
+</body>
+</html>
