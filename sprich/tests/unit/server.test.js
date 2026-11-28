@@ -246,3 +246,21 @@ test('configuration : valeurs par défaut et nettoyage', () => {
   assert.deepEqual(config.allowedOrigins, ['https://a.io', 'https://b.io']);
   assert.equal(readConfig({}).apiKey, null);
 });
+
+/* ——— Adaptateur Netlify ——————————————————————————————————————————— */
+
+test('Netlify : la fonction route /api/* vers la même API', async () => {
+  const previous = process.env.ANTHROPIC_API_KEY;
+  process.env.ANTHROPIC_API_KEY = 'sk-ant-test';
+  try {
+    const { default: handler, config } = await import('../../netlify/functions/api.mjs');
+    assert.deepEqual(config, { path: '/api/*' });
+    const health = await handler(new Request('https://sprich.netlify.app/api/health'), { ip: '203.0.113.7' });
+    assert.deepEqual(await health.json(), { ok: true, ready: true, accessCodeRequired: false });
+    const invalid = await handler(new Request('https://sprich.netlify.app/api/reply', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }), {});
+    assert.equal(invalid.status, 400);
+  } finally {
+    if (previous === undefined) delete process.env.ANTHROPIC_API_KEY;
+    else process.env.ANTHROPIC_API_KEY = previous;
+  }
+});

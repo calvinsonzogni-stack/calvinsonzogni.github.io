@@ -9,6 +9,7 @@
   },
   "scripts": {
     "start": "node server/node.mjs",
+    "build": "node tools/build-static.mjs",
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "node tests/e2e/run.mjs",
     "icons": "node tools/build-icons.mjs",
