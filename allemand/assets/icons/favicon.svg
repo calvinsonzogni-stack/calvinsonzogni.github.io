@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="bubble">
+      <path d="M144 112h224a48 48 0 0 1 48 48v148a48 48 0 0 1-48 48H214l-78 58 14-58h-6a48 48 0 0 1-48-48V160a48 48 0 0 1 48-48z"/>
+    </clipPath>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#ffffff"/>
+  <g clip-path="url(#bubble)">
+    <rect x="80" y="100" width="352" height="92" fill="#1c1c1c"/>
+    <rect x="80" y="192" width="352" height="84" fill="#d7261e"/>
+    <rect x="80" y="276" width="352" height="160" fill="#ffce00"/>
+  </g>
+</svg>

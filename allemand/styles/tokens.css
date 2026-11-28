@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Design tokens — Allemand Express
+   Clair, chaleureux, lisible. Le rouge sert aux actions et à l'état actif,
+   le jaune/orange aux petites touches, le bleu aux informations.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --color-bg: #f7f7f9;
+  --color-surface: #ffffff;
+  --color-surface-muted: #fafafb;
+  --color-border: #ebebef;
+  --color-border-strong: #d9d9e1;
+
+  /* Texte */
+  --color-text: #17171c;
+  --color-text-2: #55555f;
+  --color-text-3: #6e6e7a;
+
+  /* Rouge allemand — action principale */
+  --color-primary: #d7261e;
+  --color-primary-hover: #b81d16;
+  --color-primary-active: #9c1812;
+  --color-primary-soft: #fdeeed;
+  --color-primary-soft-2: #fbdcd9;
+  --color-on-primary: #ffffff;
+
+  /* Touches du drapeau */
+  --color-black-flag: #1c1c1c;
+  --color-gold: #ffce00;
+  --color-amber: #f59e0b;
+  --color-amber-soft: #fff7e3;
+  --color-amber-border: #fbe6b0;
+  --color-amber-text: #8a5300;
+
+  /* Information */
+  --color-info: #2563eb;
+  --color-info-soft: #eff4ff;
+  --color-info-border: #d5e2fd;
+  --color-info-text: #1d4ed8;
+
+  /* États de correction */
+  --color-success: #15803d;
+  --color-success-soft: #ecfbf1;
+  --color-success-border: #bfe9cf;
+  --color-warning-soft: #fff7e3;
+  --color-error-text: #b42318;
+
+  /* Typographie */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.875rem;    /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.75rem;    /* 28px */
+  --text-3xl: 2.25rem;    /* 36px */
+  --leading-tight: 1.2;
+  --leading-normal: 1.55;
+
+  /* Espacements (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Rayons — légèrement arrondis */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Ombres très légères */
+  --shadow-sm: 0 1px 2px rgba(20, 20, 30, 0.04);
+  --shadow-md: 0 1px 2px rgba(20, 20, 30, 0.04), 0 4px 14px rgba(20, 20, 30, 0.05);
+  --shadow-primary: 0 4px 12px rgba(215, 38, 30, 0.22);
+
+  /* Focus accessible */
+  --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.35);
+
+  /* Mise en page */
+  --sidebar-width: 236px;
+  --content-max: 980px;
+  --tabbar-height: 64px;
+  --topbar-height: 56px;
+
+  /* Animations rapides et discrètes */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --duration-fast: 120ms;
+  --duration: 200ms;
+}

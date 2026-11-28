@@ -1,0 +1,68 @@
+/**
+ * Rendu HTML sûr.
+ *
+ * `html` est une étiquette de gabarit : toute valeur insérée est échappée,
+ * sauf si elle provient déjà de `html` ou de `raw`. On ne peut donc pas
+ * injecter de HTML par erreur depuis le contenu ou les réponses de l'utilisateur.
+ */
+
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+
+export function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
+}
+
+class SafeHtml {
+  constructor(value) {
+    this.value = value;
+  }
+
+  toString() {
+    return this.value;
+  }
+}
+
+/** Marque une chaîne comme HTML de confiance (icônes SVG internes uniquement). */
+export function raw(value) {
+  return new SafeHtml(String(value));
+}
+
+function serialize(value) {
+  if (value === null || value === undefined || value === false) return '';
+  if (value instanceof SafeHtml) return value.value;
+  if (Array.isArray(value)) return value.map(serialize).join('');
+  return escapeHtml(value);
+}
+
+export function html(strings, ...values) {
+  let out = strings[0];
+  values.forEach((value, i) => {
+    out += serialize(value) + strings[i + 1];
+  });
+  return new SafeHtml(out);
+}
+
+/** Classes conditionnelles : cx('btn', isActive && 'is-active'). */
+export function cx(...names) {
+  return names.filter(Boolean).join(' ');
+}
+
+export function render(target, content) {
+  target.innerHTML = serialize(content);
+}
+
+/** Délégation d'événements : un seul écouteur pour tous les éléments [data-action]. */
+export function onAction(root, eventName, handlers) {
+  const listener = (event) => {
+    const trigger = event.target.closest('[data-action]');
+    if (!trigger || !root.contains(trigger)) return;
+    const handler = handlers[trigger.dataset.action];
+    if (handler) handler(event, trigger);
+  };
+  root.addEventListener(eventName, listener);
+  return () => root.removeEventListener(eventName, listener);
+}
+
+export function pluralize(count, singular, plural = `${singular}s`) {
+  return `${count} ${count > 1 ? plural : singular}`;
+}

@@ -1,0 +1,13 @@
+{
+  "name": "allemand-express",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Apprendre l'allemand par la traduction de phrases, avec cours contextuels et mini-contrôles.",
+  "type": "module",
+  "scripts": {
+    "start": "node tests/e2e/server.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "icons": "node tools/build-icons.mjs"
+  }
+}
