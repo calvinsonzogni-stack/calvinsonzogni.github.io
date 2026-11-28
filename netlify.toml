@@ -1,0 +1,47 @@
+# Déploiement Netlify de « Sprich mit Deutschland » (dossier sprich/).
+# Netlify → Add new site → Import an existing project → GitHub → ce dépôt :
+# tout est lu ici, aucun réglage à saisir. Seule la clé API se règle dans
+# Netlify (Site configuration → Environment variables → ANTHROPIC_API_KEY).
+#
+# Les chemins ci-dessous sont relatifs au dossier de base (sprich/).
+
+[build]
+  base = "sprich"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Pas d'empreinte dans les noms de fichiers : le navigateur revalide à chaque
+# visite pour recevoir les mises à jour (réponse 304 si rien n'a changé).
+[[headers]]
+  for = "/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

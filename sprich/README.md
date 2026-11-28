@@ -28,11 +28,22 @@ npm start                 # → http://localhost:3000/
 
 ## Mettre en ligne
 
-La clé API ne doit jamais se trouver dans le navigateur. L'application a donc besoin d'un petit serveur, qui garde la clé et construit lui-même les prompts. Deux façons de faire :
+La clé API ne doit jamais se trouver dans le navigateur. L'application a donc besoin d'un petit serveur, qui garde la clé et construit lui-même les prompts. GitHub Pages ne sert que des fichiers statiques : l'interface y est en ligne, mais les conversations ont besoin de l'une des options ci-dessous.
 
-### Option 1 — Tout sur Cloudflare (recommandé, gratuit pour un usage personnel)
+### Option 1 — Netlify, relié à GitHub (recommandé)
 
-Le Worker sert l'application **et** l'API à la même adresse : rien d'autre à configurer.
+Netlify publie l'application **et** l'API à la même adresse, et se met à jour à chaque modification poussée sur GitHub. Toute la configuration est dans `netlify.toml` (à la racine du dépôt) : il n'y a rien à saisir à part la clé.
+
+1. Sur [app.netlify.com](https://app.netlify.com) : **Add new site → Import an existing project → GitHub**, puis choisir le dépôt `calvinsonzogni.github.io`. Laisser les réglages proposés (ils viennent de `netlify.toml`) et cliquer sur **Deploy**.
+2. **Site configuration → Environment variables → Add a variable** :
+   - `ANTHROPIC_API_KEY` = ta clé (`sk-ant-…`). Elle reste chez Netlify, jamais dans le navigateur.
+   - `ACCESS_CODE` = un code de ton choix. **Fortement conseillé** : l'adresse du site est publique, et sans code n'importe qui pourrait discuter avec ta clé.
+3. **Deploys → Trigger deploy → Deploy site** pour prendre en compte les variables.
+4. Ouvre l'adresse du site (`https://<nom>.netlify.app`). Si tu as mis un code d'accès, saisis-le dans **Paramètres → Connexion**.
+
+### Option 2 — Cloudflare Workers
+
+Le Worker sert l'application **et** l'API à la même adresse.
 
 ```bash
 cd sprich
@@ -41,13 +52,14 @@ npx wrangler secret put ANTHROPIC_API_KEY    # la clé est stockée chez Cloudfl
 npx wrangler deploy                          # → https://sprich-mit-deutschland.<ton-compte>.workers.dev
 ```
 
-Facultatif mais conseillé si tu partages le lien : `npx wrangler secret put ACCESS_CODE`, puis saisis ce code dans *Paramètres → Connexion* sur chaque appareil.
+Facultatif mais conseillé : `npx wrangler secret put ACCESS_CODE`, puis saisis ce code dans *Paramètres → Connexion*.
 
-### Option 2 — Application sur GitHub Pages, API sur Cloudflare
+### Utiliser aussi la copie GitHub Pages
 
-1. Déploie le Worker comme ci-dessus.
-2. Dans `wrangler.toml`, autorise ton site : `ALLOWED_ORIGINS = "https://<ton-compte>.github.io"`, puis redéploie.
-3. Dans `js/config.js`, mets l'adresse du Worker : `API_BASE_URL = 'https://sprich-mit-deutschland.<ton-compte>.workers.dev'`.
+L'interface publiée par GitHub Pages peut parler au serveur Netlify ou Cloudflare :
+
+1. Côté serveur, autorise le site : variable `ALLOWED_ORIGINS` = `https://<ton-compte>.github.io`.
+2. Dans `js/config.js`, mets l'adresse du serveur dans `API_BASE_URL` (ou saisis-la dans *Paramètres → Connexion → Adresse du serveur*).
 
 Sans serveur configuré, l'application s'affiche normalement et indique clairement que la conversation n'est pas connectée (lien vers *Paramètres*).
 
@@ -95,6 +107,7 @@ sprich/
 │   ├── handler.js         routes, CORS, code d'accès, limite de requêtes
 │   ├── node.mjs           serveur Node (app + API)
 │   └── worker.js          Cloudflare Worker (app + API)
+├── netlify/functions/   fonction Netlify (même API ; configuration dans ../netlify.toml)
 ├── js/
 │   ├── core/              LOGIQUE pure et testée : conversation, vocabulaire, statistiques,
 │   │                      niveau estimé, bilan, rencontres aléatoires
@@ -129,6 +142,7 @@ Les messages sont envoyés au serveur, puis à l'API d'Anthropic, uniquement pou
 ```bash
 npm test             # tests unitaires : contenu, contrat, prompts, serveur, logique, moteur, stockage
 npm run test:e2e     # parcours complet dans Chromium (Playwright), ordinateur + tablette + téléphone
+npm run build        # copie les fichiers publics dans dist/ (publication Netlify)
 npm run icons        # régénère les icônes PNG depuis assets/icons/favicon.svg
 ```
 
