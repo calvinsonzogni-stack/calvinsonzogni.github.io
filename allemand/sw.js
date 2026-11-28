@@ -7,7 +7,7 @@
  * l'installation. Le test `tests/unit/precache.test.js` vérifie que cette
  * liste reste complète.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `allemand-express-${VERSION}`;
 const NETWORK_TIMEOUT_MS = 3500;
 
@@ -22,6 +22,7 @@ const PRECACHE = [
   './styles/pages.css',
   './js/app.js',
   './js/core/answer-checker.js',
+  './js/core/pronunciation.js',
   './js/core/dates.js',
   './js/core/lesson.js',
   './js/core/progress.js',
@@ -51,6 +52,7 @@ const PRECACHE = [
   './data/index.js',
   './data/grammar.js',
   './data/levels.js',
+  './data/pronunciation.js',
   './data/lexicon.js',
   './data/skills.js',
   './data/verbs.js',

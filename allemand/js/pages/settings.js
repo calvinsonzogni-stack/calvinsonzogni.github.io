@@ -84,6 +84,17 @@ export default {
                 <span class="switch__track"></span>
               </span>`,
           })}
+          ${settingRow({
+            id: 'setting-phonetic',
+            label: 'Afficher la prononciation écrite',
+            hint: 'Écrit sous chaque phrase allemande comment la prononcer, avec les sons du français (ex. ich’ GUÉ-e).',
+            control: html`
+              <span class="switch">
+                <input id="setting-phonetic" type="checkbox" role="switch" data-setting="phonetic"
+                  ${settings.phonetic ? html`checked` : ''} aria-describedby="setting-phonetic-hint">
+                <span class="switch__track"></span>
+              </span>`,
+          })}
           ${audioAvailable ? html`
             <button type="button" class="btn btn--secondary btn--sm" data-speak="Guten Tag! Ich lerne Deutsch.">
               ${icon('volume')} Tester la voix

@@ -21,6 +21,7 @@ export function createInitialState() {
       level: DEFAULT_LEVEL,
       dailyGoalMinutes: 20,
       audio: true,
+      phonetic: true,
     },
     session: null,
     sessionsStarted: 0,

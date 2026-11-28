@@ -169,6 +169,7 @@ function start() {
     render(chip, html`${icon('flame')} <span aria-hidden="true">${pluralize(days, 'jour')}</span>
       <span class="visually-hidden">Série : ${pluralize(days, 'jour')} d’affilée</span>`);
     document.body.classList.toggle('audio-off', !settings.audio || !audio.isAvailable());
+    document.body.classList.toggle('phonetic-off', !settings.phonetic);
   }
 
   function setActiveNav(navId) {
