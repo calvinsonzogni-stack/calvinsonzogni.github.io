@@ -4,6 +4,8 @@
  */
 import { html, cx } from './dom.js';
 import { icon } from './icons.js';
+import { pronounce } from '../core/pronunciation.js';
+import { LEGEND } from '../../data/pronunciation.js';
 
 export function pageHeader({ icon: iconName, title, subtitle = null, meta = null, aside = null }) {
   return html`
@@ -29,12 +31,37 @@ export function speakButton(text, { small = false } = {}) {
     </button>`;
 }
 
+/** Prononciation « à la française » sous un texte allemand (masquée aux lecteurs d'écran : le bouton 🔊 fait mieux). */
+export function phonetic(text, { small = false } = {}) {
+  const figure = pronounce(text);
+  if (!figure) return '';
+  return html`<p class="${cx('phonetic', small && 'phonetic--sm')}" aria-hidden="true">${figure}</p>`;
+}
+
+/** Légende repliable expliquant les notations de la prononciation. */
+export function phoneticHelp() {
+  return html`
+    <details class="phonetic phonetic__help">
+      <summary>Comment lire la prononciation ?</summary>
+      <dl class="phonetic__legend">
+        ${LEGEND.map((item) => html`<dt>${item.symbol}</dt><dd>${item.text}</dd>`)}
+      </dl>
+    </details>`;
+}
+
 export function germanPhrase(text, { audio = true } = {}) {
+  const figure = pronounce(text);
   return html`
     <div class="phrase">
-      <span class="phrase__flag" aria-hidden="true"></span>
-      <p class="phrase__text" lang="de">${text}</p>
-      ${audio ? speakButton(text) : ''}
+      <div class="phrase__row">
+        <span class="phrase__flag" aria-hidden="true"></span>
+        <div class="phrase__body">
+          <p class="phrase__text" lang="de">${text}</p>
+          ${phonetic(text)}
+        </div>
+        ${audio ? speakButton(text) : ''}
+      </div>
+      ${figure ? phoneticHelp() : ''}
     </div>`;
 }
 
@@ -97,7 +124,7 @@ export function vocabularyTable(rows, { caption = 'Vocabulaire' } = {}) {
       <tbody>
         ${rows.map((row) => html`
           <tr>
-            <td class="strong-de" lang="de">${row.de}</td>
+            <td><span class="strong-de" lang="de">${row.de}</span>${phonetic(row.de, { small: true })}</td>
             <td>${row.fr}</td>
             <td class="table__audio">${speakButton(row.de, { small: true })}</td>
           </tr>`)}
@@ -136,6 +163,7 @@ export function examplesList(examples) {
         <li class="example">
           <div class="example__text">
             <p class="strong-de" lang="de">${example.de}</p>
+            ${phonetic(example.de, { small: true })}
             <p class="muted">→ ${example.fr}</p>
           </div>
           ${speakButton(example.de, { small: true })}

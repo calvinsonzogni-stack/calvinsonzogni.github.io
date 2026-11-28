@@ -79,7 +79,8 @@ async function fullJourney(browser) {
   assert.match(await page.locator('.page-header__meta').textContent(), /Phrase 1 sur 5/);
   let sentence = await currentSentence(page);
   assert.equal(sentence.id, 'a1-01');
-  log('Phrase 1 sur 5 : « Ich gehe morgen zur Arbeit. »');
+  assert.equal(await page.locator('.phrase .phonetic').first().textContent(), 'ich’ GUÉ-e MOR-guenn tsour AR-baït');
+  log('Phrase 1 sur 5 : « Ich gehe morgen zur Arbeit. », avec sa prononciation écrite');
 
   // Valider sans réponse → message d'erreur compréhensible
   await page.click('button:has-text("Valider")');
@@ -276,6 +277,11 @@ async function fullJourney(browser) {
     assert.ok(await reopened.evaluate(() => document.body.classList.contains('audio-off')));
     await reopened.goto(`${BASE}#/parametres`);
   }
+  await reopened.locator('#setting-phonetic').uncheck({ force: true });
+  await reopened.goto(`${BASE}#/cours/verbes/fahren`);
+  assert.equal(await reopened.locator('.phonetic').first().isVisible(), false, 'prononciation masquée');
+  await reopened.goto(`${BASE}#/parametres`);
+  await reopened.locator('#setting-phonetic').check({ force: true });
   await shot(reopened, 'desktop-11-parametres');
   await reopened.click('button:has-text("Réinitialiser")');
   assert.ok(await reopened.locator('#reset-dialog').isVisible());
@@ -287,7 +293,7 @@ async function fullJourney(browser) {
   const afterReset = await readState(reopened);
   assert.equal(afterReset.progress.history.length, 0);
   assert.equal(afterReset.settings.dailyGoalMinutes, 10, 'les réglages sont conservés');
-  log('Paramètres : objectif, audio, réinitialisation avec confirmation');
+  log('Paramètres : objectif, audio, prononciation écrite, réinitialisation avec confirmation');
 
   assert.deepEqual(errors, [], 'aucune erreur JavaScript');
   log('Aucune erreur dans la console');

@@ -71,6 +71,10 @@ Les segments manquants alimentent « À retenir » et la **mémoire des difficul
 
 **Une autre voix** : `js/services/audio.js` accepte d'autres « fournisseurs » (enregistrements, service externe) à placer avant la synthèse vocale du navigateur.
 
+## Prononciation écrite
+
+Sous chaque phrase, exemple et mot allemand, une prononciation « à la française » aide à lire l'allemand (ex. `ich’ GUÉ-e MOR-guenn tsour AR-baït`, syllabe accentuée en majuscules). Elle est rédigée mot par mot dans `data/pronunciation.js`, avec la légende des notations, et assemblée par `js/core/pronunciation.js`. Un test vérifie que chaque mot allemand affiché y figure : pour une nouvelle phrase, il suffit d'ajouter les mots manquants que le test signale. L'affichage se désactive dans les paramètres.
+
 ## Données enregistrées
 
 Tout est stocké dans le navigateur (`localStorage`, clé `allemand-express`, format versionné) : réglages, session en cours (y compris la réponse en train d'être écrite), résultats par phrase, maîtrise de chaque notion, historique des mini-contrôles, temps d'entraînement par jour. Rien n'est envoyé sur Internet.
